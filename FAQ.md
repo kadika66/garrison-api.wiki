@@ -1,5 +1,7 @@
 # FAQ
 
+Stuck on something not covered here? Ask in the [plugin support channel on Discord](https://discord.gg/ACMTFTz7Sq).
+
 **Does it need SiegeWar?**
 No. Only Towny is required. SiegeWar adds rallying to sieges; without it guards defend their town and follow orders as
 normal.

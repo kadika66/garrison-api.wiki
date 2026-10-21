@@ -30,3 +30,5 @@ installed, they rally to the siege banner and fight the other side.
 - [Configuration](Configuration): every setting in `garrison.yml` and `training.yml`
 - [Addons and API](Addons-and-API): for addon developers
 - [FAQ](FAQ)
+
+**Support:** [Discord, plugin support channel](https://discord.gg/ACMTFTz7Sq)
