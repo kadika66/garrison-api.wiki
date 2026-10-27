@@ -29,6 +29,9 @@ installed, they rally to the siege banner and fight the other side.
 - [Commands and Permissions](Commands-and-Permissions)
 - [Configuration](Configuration): every setting in `garrison.yml` and `training.yml`
 - [Addons and API](Addons-and-API): for addon developers
+- [Player Guide](Player-Guide): a one-page guide for your players
 - [FAQ](FAQ)
+
+**Get Garrison:** [BuiltByBit](https://builtbybit.com/resources/garrison-guards-for-towny.133397/)
 
 **Support:** [Discord, plugin support channel](https://discord.gg/ACMTFTz7Sq)

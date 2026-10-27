@@ -13,21 +13,25 @@ With nothing to fight, a guard wanders no more than 6 blocks from its post. To m
 stand where you want it: `/garrison post`.
 
 `/garrison dismiss` dismisses the guard you look at; `/garrison dismissall` the whole garrison (with a confirmation).
-With `dismiss`, gear players gave the guard comes back to you (or goes to the armory if your inventory is full); with
-`dismissall`, everyone's gear goes to the armory. Any refund is `dismiss-refund-percent` of the price (0 by default).
+With `dismiss`, all the gear on the guard goes to whoever ran the command (or to the armory if their inventory is full);
+with `dismissall`, it all goes to the armory. Any refund is `dismiss-refund-percent` of the price (0 by default).
 
 ## Orders
 
 | Command | The guard you look at, or... | Does |
 |---|---|---|
-| `/garrison follow` | your town's guards within 16 blocks | follow you anywhere, fighting as they go. If they fall behind (you teleported, you're on an airship) they catch up at once. If you log off, die or leave the town, they hold where they are. |
-| `/garrison hold` | the guards following you | stand exactly where they are. They still turn, shoot and strike anything in reach. |
-| `/garrison return` | the guards following you | go back to their posts |
+| `/garrison follow` | your town's guards within 16 blocks | follow you anywhere, fighting as they go. If they fall behind (you teleported, you're on an airship) they catch up at once. If you die, they fight on where you fell and rejoin you after you respawn. If you log off or stop being a member of the town, they hold where they are. |
+| `/garrison hold` | the guards following you; if none are, your town's guards within 16 blocks | stand exactly where they are. They still turn, shoot and strike anything in reach. |
+| `/garrison return` | the guards following you; if none are, your town's guards within 16 blocks | go back to their posts |
 
 Limits: 6 followers per player and 10 guards away from their posts per town (`orders` in `garrison.yml`; 0 = no
 limit). Guards on orders don't rally to sieges.
 
 ## Gear menu
+
+**Gear on guards and in the armory belongs to the town, not to the player who gave it.** Anyone with
+`garrison.town.manage` can take any player-given item off any of the town's guards, out of the armory, or by dismissing a
+guard. Give that node only to ranks you'd trust with the town's gear.
 
 **Sneak + right-click** one of your town's guards, or look at it and use `/garrison gear`. Types with `gear-slots` have
 one.

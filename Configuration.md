@@ -6,14 +6,15 @@ Two files in `plugins/Garrison/`, both commented line by line:
 - `training.yml`: XP, points, reset fee, stars, traits, skill trees (see [Training](Training))
 
 Apply changes with `/garrison reload`. A setting you delete uses the default inside the jar. Messages use Towny's
-translation system, in the `lang/` folder; restart after changing them.
+translation system: put your own wording in `plugins/Garrison/lang/global.yml` (it overrides every language) and
+restart. Only English ships.
 
 ## garrison.yml at a glance
 
 | Section | Key settings (defaults) |
 |---|---|
 | top level | `enabled` (true), `allow-buy-during-siege` (false), `dismiss-refund-percent` (0), `desert-if-upkeep-unpaid` (true), `name-format` (`'&7[&a{town}&7] &f{type}'`), `default-armor-colour` (`A06540`), `protect-from-friendly-players` (true) |
-| `limit` | guards per town: `base` (2) + `per-resident` (0.5), up to `max` (20) |
+| `limit` | guards per town: `base` (2) + `per-resident` (0.5), up to `max` (20). A town that shrinks below its limit keeps the guards it has but can't buy more. |
 | `heal` | hand-healing a guard: `item` (COOKED_BEEF), `amount` (5) |
 | `gear` | `melee-items`, `ranged-items`, `body-items` (patterns like `*_SWORD`), `blocked-items`, `max-enchantment-level` (5), `menu-range` (6) |
 | `death` | `mode` (armory); `economy-reward`: `respawn-minutes` (10), `bounty` (100), `bounty-percent-of-cost` (0), `killer-cooldown-minutes` (10), `only-inside-town` (true), `daily-cap-per-town` (0) |
@@ -45,3 +46,10 @@ translation system, in the `lang/` folder; restart after changing them.
 is running. If one is damaged (for example a bad hand edit), Garrison copies it to `<name>.broken-<date>`, warns in the
 console, starts that file empty and **won't save over it until the next restart**, so nothing is lost. Fix or restore
 the file and restart.
+
+## What happens to towns
+
+- **Town deleted:** its guards disband and its armory is wiped. Players aren't warned, so tell your staff.
+- **Town falls into ruin** (Contested Ruins): it loses its garrison, and can't buy guards while ruined.
+- **Bank can't pay upkeep** (including towns in Towny's debt or bankrupt state): guards desert at the new day, most
+  expensive first, until the bank can pay. Set `desert-if-upkeep-unpaid: false` to keep them for free.

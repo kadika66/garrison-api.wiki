@@ -18,9 +18,9 @@ Mayors always can. Give other residents a town rank with `garrison.town.manage` 
 **I dismissed a guard and got nothing back.**
 `dismiss-refund-percent` is 0 by default, on purpose. Set it to what suits your server (for example 20).
 
-**A guard disappeared.**
-Check, in order: did it die (death mode `armory` puts its gear in `/garrison armory`)? Did the town fail to pay upkeep
-(guards desert, most expensive first)? Was it dismissed? `/garrison list` shows the town's guards, including fallen ones
+**A guard or its gear disappeared.**
+See the checklist in the [Staff cheat sheet](Commands-and-Permissions#staff-cheat-sheet). In short: did it die (death mode `armory` puts its gear in `/garrison armory`)? Did the town fail to pay upkeep
+(guards desert, most expensive first)? Was it dismissed, or its gear taken by someone with the manage rank (gear belongs to the town)? `/garrison list` shows the town's guards, including fallen ones
 waiting to return in `economy-reward` mode.
 
 **Can players farm guards for money or XP?**
@@ -47,7 +47,7 @@ The addon that provides that behaviour isn't installed or didn't load. The conso
 No.
 
 **Which versions are supported?**
-Tested on Paper 1.21.11 and Purpur 26.3, with Towny 0.102.0.10 and newer. See [Installation](Installation).
+Tested on Paper and Purpur 1.21.1 to 1.21.11, 26.2 and 26.3, with Towny 0.102.0.10 and newer. See [Installation](Installation).
 
 **I edited a data file and now Garrison warns about it.**
 Garrison set the damaged file aside as `<name>.broken-<date>` and won't save over it until restart, so nothing is lost.

@@ -68,8 +68,10 @@ nothing to train.
 
 ## Addon types
 
-Addons add new behaviours. Free example: the [Elementalist](https://github.com/kadika66/Elementalist-Garrison-addon)
-addon, a guard that wields fire, water, earth or air.
+Addons add new behaviours. Free example: the Elementalist addon, a guard that wields fire, water, earth or air
+([download](https://github.com/kadika66/Elementalist-Garrison-addon/releases/latest),
+[source](https://github.com/kadika66/Elementalist-Garrison-addon)). Only ranks with `garrison.town.manage` can change
+its element. It doesn't have a training tree yet, so the training menu shows nothing to train for it.
 Install the addon, then add a type with `behaviour: elementalist` (a ready-made one is commented out at the bottom of
 the default `garrison.yml`). If a type names a behaviour that isn't installed, it falls back to `fighter` and the
 console says so.

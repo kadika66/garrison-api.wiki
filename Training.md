@@ -12,6 +12,25 @@ Each guard type has a skill tree. What a town's mayor buys applies to every guar
 - **Sieges lock it:** while the town is under siege, its guards keep the training they have. A change waits until the
   siege ends.
 
+**What this means in practice:**
+- Only the mayor earns points, and only the mayor's training affects the town's guards. Other residents can open the menu
+  but will see 0 points; anything a non-mayor buys only counts if they become a mayor later.
+- A mayor who leaves for another town takes all their training with them, and the old town's guards lose it at once.
+- With the default 400 XP daily cap, a town earns at most 4 points a Towny day, so the 40-point maximum takes at least
+  10 days.
+
+### Changing mayor without losing training
+
+Order matters:
+1. Make the new mayor mayor first (`/town set mayor <name>`). The guards drop to the new mayor's own training, untrained
+   if they have none.
+2. **Straight away**, the old mayor runs `/garrison training handover <new mayor>`.
+
+The handover only works while the new mayor has no training of their own, and that includes XP: from the moment they
+become mayor, any guard kill, heal or upkeep payment gives them XP and blocks the handover. Running handover *before*
+stepping down fails too ("You can only hand your training to the mayor of your own town"). If it's blocked, an admin can give
+the new mayor points with `/garrison training points <player> add <n>` so they can re-buy the nodes.
+
 ## Opening it
 
 `/garrison training` opens the menu: pick a type's tree, click a node to buy a rank. There are commands too:

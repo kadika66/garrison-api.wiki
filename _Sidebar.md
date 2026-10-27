@@ -8,4 +8,5 @@
 - [Commands and Permissions](Commands-and-Permissions)
 - [Configuration](Configuration)
 - [Addons and API](Addons-and-API)
+- [Player Guide](Player-Guide)
 - [FAQ](FAQ)

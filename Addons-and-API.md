@@ -1,8 +1,12 @@
 # Addons and API
 
 Garrison has a public API (`garrison-api`, MIT licensed) for adding guard behaviours, menu buttons, trainable abilities
-and war systems. The current API version is **1.5.0**. Additions raise the minor number; anything an addon relies on is
-only removed or changed in a new major version.
+and war systems.
+
+**Two version numbers:** the Maven artifact (`1.0.0`, below) follows Garrison's release; the **API version** (currently
+**1.5.0**, from `Garrison#getApiVersion()`) says which calls exist. Addons check the API version: Garrison 1.0.0
+ships API 1.5.0, so anything that needs API 1.4.0+ (like the Elementalist) runs on it. Additions raise the API's minor
+number; anything an addon relies on is only removed or changed in a new major version.
 
 Source: [github.com/kadika66/garrison-api](https://github.com/kadika66/garrison-api). Add it through
 [JitPack](https://jitpack.io), always as `provided` (the Garrison plugin carries these classes at runtime):
