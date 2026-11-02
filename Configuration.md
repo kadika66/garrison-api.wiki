@@ -20,7 +20,7 @@ restart. Only English ships.
 | `death` | `mode` (armory); `economy-reward`: `respawn-minutes` (10), `bounty` (100), `bounty-percent-of-cost` (0), `killer-cooldown-minutes` (10), `only-inside-town` (true), `daily-cap-per-town` (0) |
 | `outlaw` | `on-guard-kill` (true), `duration-hours` (72) |
 | `ranged` | `range` (16), `spread` (0.4); `bow` and `crossbow`: `interval-ticks` (30 / 45), `speed` (1.6 / 2.4), `damage` (2.0) |
-| `healer` | `radius` (8), `amount` (4), `interval-seconds` (3), `per-target-cooldown-seconds` (4), `heal-players` (true), `heal-players-in-battle` (true), `fights` (false) |
+| `healer` | `radius` (8), `respond-radius` (20, from 1.0.1), `amount` (4), `interval-seconds` (3), `per-target-cooldown-seconds` (4), `heal-players` (true), `heal-players-in-battle` (true), `fights` (false) |
 | `behaviour` | `aggro-range` (16), `chase-range` (32), `post-radius` (6), `default-targets` (hostile-mobs, outlaws), `retaliation-seconds` (30), `move-speed` (1.0), `teleport-when-stuck-seconds` (15) |
 | `orders` | `radius` (16), `max-followers-per-player` (6), `max-on-orders-per-town` (10), `follow-distance` (3), `follow-teleport-distance` (16) |
 | `siege` | SiegeWar only: `rally` (true), `only-during-battle-session` (true), `rally-radius` (10), `max-rally-distance` (250), `aggro-range` (24), `join-nation-sieges` (false), `fight-soldiers-only-during-battle-session` (true) |

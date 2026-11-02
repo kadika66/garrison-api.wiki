@@ -3,9 +3,9 @@
 Garrison has a public API (`garrison-api`, MIT licensed) for adding guard behaviours, menu buttons, trainable abilities
 and war systems.
 
-**Two version numbers:** the Maven artifact (`1.0.0`, below) follows Garrison's release; the **API version** (currently
-**1.5.0**, from `Garrison#getApiVersion()`) says which calls exist. Addons check the API version: Garrison 1.0.0
-ships API 1.5.0, so anything that needs API 1.4.0+ (like the Elementalist) runs on it. Additions raise the API's minor
+**Two version numbers:** the Maven artifact (`1.0.1`, below) follows Garrison's release; the **API version**
+(from `Garrison#getApiVersion()`) says which calls exist. Garrison 1.0.0 ships API 1.5.0; Garrison 1.0.1 ships API
+1.6.0, which adds `registerTrainingTree`. Addons check the API version and skip what an older Garrison lacks. Additions raise the API's minor
 number; anything an addon relies on is only removed or changed in a new major version.
 
 Source: [github.com/kadika66/garrison-api](https://github.com/kadika66/garrison-api). Add it through
@@ -20,7 +20,7 @@ Source: [github.com/kadika66/garrison-api](https://github.com/kadika66/garrison-
 <dependency>
   <groupId>com.github.kadika66</groupId>
   <artifactId>garrison-api</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -107,8 +107,17 @@ types:
 
 ## Training for addon guards
 
-An addon's type can have its own tree in `training.yml`, in the same format as Garrison's. Unlocks and settings named
-with your addon's prefix (`myaddon:...`) are yours: read them with `hasUnlock` and `getTrained` where you use the value.
+An addon can bring a default skill tree for its behaviour (API 1.6.0, Garrison 1.0.1+):
+
+```java
+YamlConfiguration tree = YamlConfiguration.loadConfiguration(new InputStreamReader(context.getResource("training-tree.yml")));
+garrison.registerTrainingTree(plugin, "lantern", tree);   // nodes in training.yml's format
+```
+
+Every guard type using that behaviour with no tree of its own in `training.yml` gets it; a server owner's tree always
+wins (they copy yours there to change it). Unlocks and settings named with your addon's prefix (`myaddon:...`) are
+yours: read them with `hasUnlock` and `getTrained` where you use the value. A tree with six tiers shows in the menu as
+two groups of three columns, handy for side-by-side choices.
 
 ## Example: Elementalist
 

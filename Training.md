@@ -26,8 +26,9 @@ Order matters:
    if they have none.
 2. **Straight away**, the old mayor runs `/garrison training handover <new mayor>`.
 
-The handover only works while the new mayor has no training of their own, and that includes XP: from the moment they
-become mayor, any guard kill, heal or upkeep payment gives them XP and blocks the handover. Running handover *before*
+The handover only works while the new mayor hasn't bought any training of their own. From 1.0.1, any points or XP
+they earned in the meantime are simply added to what's handed over. (In 1.0.0, even a little XP blocked it: from the
+moment they became mayor, any guard kill, heal or upkeep payment counted.) Running handover *before*
 stepping down fails too ("You can only hand your training to the mayor of your own town"). If it's blocked, an admin can give
 the new mayor points with `/garrison training points <player> add <n>` so they can re-buy the nodes.
 
@@ -88,7 +89,7 @@ Tiers open once you've spent enough points in that tree: tier 2 at 3 points, tie
 |---|---|---|---|---|
 | 1 | Steady Hands | 3 | 1 | +1 health per heal |
 | 1 | Robust | 2 | 1 | +2 max health |
-| 2 | Wider Reach | 2 | 1 | +2 blocks heal radius |
+| 2 | Wider Reach | 2 | 1 | +2 blocks heal radius, +4 blocks it'll walk to help (1.0.1+) |
 | 2 | Quick Remedy | 2 | 1 | 10% shorter time between heals |
 | 3 | Field Medic *or* Battle Cleric | 1 | 3 | Field Medic: **Cleanse**, and the same patient can be healed 25% sooner. Battle Cleric: fights as well as heals, +2 attack damage. |
 | 4 | Mass Mend | 1 | 3 | **Mass Mend** |
@@ -167,7 +168,7 @@ trees:
 | Effect | |
 |---|---|
 | `stat` | a mob attribute (`max_health`, `attack_damage`, `movement_speed`, `knockback_resistance`, `armor`), with `add` (flat) or `multiply` (+0.1 = +10%), per rank |
-| `setting` | one of these garrison.yml settings, for this town's guards of this type: `ranged.range`, `ranged.spread`, `ranged.bow.damage`, `ranged.crossbow.damage`, `ranged.bow.interval-ticks`, `ranged.crossbow.interval-ticks`, `healer.radius`, `healer.amount`, `healer.interval-seconds`, `healer.per-target-cooldown-seconds`, `healer.heal-players`, `healer.heal-players-in-battle`, `healer.fights` |
+| `setting` | one of these garrison.yml settings, for this town's guards of this type: `ranged.range`, `ranged.spread`, `ranged.bow.damage`, `ranged.crossbow.damage`, `ranged.bow.interval-ticks`, `ranged.crossbow.interval-ticks`, `healer.radius`, `healer.respond-radius` (1.0.1+), `healer.amount`, `healer.interval-seconds`, `healer.per-target-cooldown-seconds`, `healer.heal-players`, `healer.heal-players-in-battle`, `healer.fights` |
 | `unlock` | a trait: `specialist:bloodlust`, `specialist:piercing`, `garrison:field-dressing`, `healer:cleanse`, `healer:mass-mend`, `guard_dog:lunge`, `guard_dog:hamstring`, `guard_dog:pack`, `titan:slam`, `titan:ward`, or an addon's |
 
 Other node keys: `description` (shown in the menu), `excludes: [other-node]` (a choice).

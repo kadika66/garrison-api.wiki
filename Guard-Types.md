@@ -22,6 +22,12 @@ searches 8 blocks out horizontally and 4 up and down (`healer.radius`). A friend
 healer for 4 seconds, so stacking healers doesn't make anyone unkillable. Players are healed too (`heal-players`).
 Set `healer.fights: true` to let healers fight as well; the Battle Cleric training node does this for one town.
 
+**Going to help (1.0.1+):** when nobody in reach needs healing but a friend within 20 blocks does
+(`healer.respond-radius`), the healer walks over, friends in a fight first, heals them and goes back to its post. It
+never goes further from its post than guards chase (32 blocks), and doesn't wander while following or holding. Players
+only count while they're in a fight. Set `respond-radius: 0` to keep healers in place; the Wider Reach training node
+raises it.
+
 ## Making your own type
 
 Add an entry under `types:` in `garrison.yml`. Any key you leave out uses the built-in fallback, never another type's
@@ -71,7 +77,8 @@ nothing to train.
 Addons add new behaviours. Free example: the Elementalist addon, a guard that wields fire, water, earth or air
 ([download](https://github.com/kadika66/Elementalist-Garrison-addon/releases/latest),
 [source](https://github.com/kadika66/Elementalist-Garrison-addon)). Only ranks with `garrison.town.manage` can change
-its element. It doesn't have a training tree yet, so the training menu shows nothing to train for it.
+its element. From Elementalist 1.1.0 (with Garrison 1.0.1) it brings its own skill tree: three paths per element, see
+its README.
 Install the addon, then add a type with `behaviour: elementalist` (a ready-made one is commented out at the bottom of
 the default `garrison.yml`). If a type names a behaviour that isn't installed, it falls back to `fighter` and the
 console says so.
